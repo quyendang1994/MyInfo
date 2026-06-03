@@ -272,6 +272,52 @@
     /* ── REVEAL ANIMATION ── */
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MUSIC PLAYER ── */
+    .music-player {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(5,5,16,0.85);
+      border: 1px solid rgba(0,245,160,0.25);
+      border-radius: 999px; padding: 10px 20px 10px 10px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,245,160,0.05);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .music-player:hover {
+      border-color: rgba(0,245,160,0.5);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 20px rgba(0,245,160,0.12);
+    }
+
+    .music-play-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--neon), var(--neon2));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .music-play-btn:hover { transform: scale(1.1); box-shadow: 0 0 16px rgba(0,245,160,0.5); }
+    .music-play-btn svg { width: 16px; height: 16px; fill: #050510; }
+
+    .music-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .music-title {
+      font-size: 12px; font-weight: 600; color: #e2e8f0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px;
+    }
+    .music-artist { font-size: 11px; color: #64748b; font-family: 'Fira Code', monospace; }
+
+    .music-bars {
+      display: flex; align-items: flex-end; gap: 2px; height: 16px;
+    }
+    .music-bars span {
+      width: 3px; border-radius: 999px; background: var(--neon);
+      animation: bar 0.8s ease-in-out infinite alternate;
+    }
+    .music-bars span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+    .music-bars span:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+    .music-bars span:nth-child(3) { height: 9px;  animation-delay: 0.3s; }
+    .music-bars span:nth-child(4) { height: 13px; animation-delay: 0.1s; }
+    .music-bars.paused span { animation-play-state: paused; }
+    @keyframes bar { from { transform: scaleY(0.4); } to { transform: scaleY(1); } }
   </style>
 </head>
 <body>
@@ -430,6 +476,25 @@
 
 </div>
 
+<!-- MUSIC PLAYER -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-play-btn" id="playBtn" onclick="toggleMusic()">
+    <svg id="iconPlay" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+    <svg id="iconPause" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  </button>
+  <div class="music-info">
+    <div class="music-title">Anh Thanh Niên</div>
+    <div class="music-artist">// đang phát 🎵</div>
+  </div>
+  <div class="music-bars paused" id="musicBars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="Anh Thanh Niên.mp3" type="audio/mpeg">
+</audio>
+
 <footer>
   <p>crafted with <span>❤️ + coffee + bugs</span> by Đặng Đình Quyền · 2026</p>
 </footer>
@@ -445,6 +510,28 @@
   reveals.forEach(r => observer.observe(r));
 
   // Typing cursor effect on hero name (subtle shimmer already handles animation)
+  // Music player
+  const audio = document.getElementById('bgMusic');
+  const bars = document.getElementById('musicBars');
+  const iconPlay = document.getElementById('iconPlay');
+  const iconPause = document.getElementById('iconPause');
+  let playing = false;
+
+  window.toggleMusic = function() {
+    if (playing) {
+      audio.pause();
+      bars.classList.add('paused');
+      iconPlay.style.display = '';
+      iconPause.style.display = 'none';
+    } else {
+      audio.play();
+      bars.classList.remove('paused');
+      iconPlay.style.display = 'none';
+      iconPause.style.display = '';
+    }
+    playing = !playing;
+  };
+
   // Easter egg: Konami code
   const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   let ki = 0;
