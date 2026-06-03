@@ -517,6 +517,34 @@
   const iconPause = document.getElementById('iconPause');
   let playing = false;
 
+  function startPlaying() {
+    audio.play().then(() => {
+      bars.classList.remove('paused');
+      iconPlay.style.display = 'none';
+      iconPause.style.display = '';
+      playing = true;
+    }).catch(() => {});
+  }
+
+  // Thử autoplay ngay, nếu bị chặn thì chờ người dùng tương tác lần đầu
+  audio.play().then(() => {
+    bars.classList.remove('paused');
+    iconPlay.style.display = 'none';
+    iconPause.style.display = '';
+    playing = true;
+  }).catch(() => {
+    // Browser chặn autoplay — phát ngay khi user chạm/click lần đầu
+    const unlock = () => {
+      startPlaying();
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+    document.addEventListener('click', unlock);
+    document.addEventListener('touchstart', unlock);
+    document.addEventListener('keydown', unlock);
+  });
+
   window.toggleMusic = function() {
     if (playing) {
       audio.pause();
