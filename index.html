@@ -167,14 +167,37 @@
     }
     .hobby-card.soccer::before { background: radial-gradient(circle at 50% 0%, rgba(0,245,160,0.12), transparent 70%); }
     .hobby-card.guitar::before { background: radial-gradient(circle at 50% 0%, rgba(168,85,247,0.12), transparent 70%); }
+    .hobby-card.walk::before   { background: radial-gradient(circle at 50% 0%, rgba(0,217,245,0.12), transparent 70%); }
+    .hobby-card.nunchaku::before { background: radial-gradient(circle at 50% 0%, rgba(251,146,60,0.12), transparent 70%); }
     .hobby-card:hover::before { opacity: 1; }
     .hobby-card:hover { transform: translateY(-6px); }
-    .hobby-card.soccer:hover { border-color: rgba(0,245,160,0.4); box-shadow: 0 20px 60px rgba(0,245,160,0.1); }
-    .hobby-card.guitar:hover { border-color: rgba(168,85,247,0.4); box-shadow: 0 20px 60px rgba(168,85,247,0.1); }
+    .hobby-card.soccer:hover   { border-color: rgba(0,245,160,0.4);  box-shadow: 0 20px 60px rgba(0,245,160,0.1); }
+    .hobby-card.guitar:hover   { border-color: rgba(168,85,247,0.4); box-shadow: 0 20px 60px rgba(168,85,247,0.1); }
+    .hobby-card.walk:hover     { border-color: rgba(0,217,245,0.4);  box-shadow: 0 20px 60px rgba(0,217,245,0.1); }
+    .hobby-card.nunchaku:hover { border-color: rgba(251,146,60,0.4); box-shadow: 0 20px 60px rgba(251,146,60,0.1); }
 
     .hobby-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
     .hobby-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
     .hobby-desc { font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+
+    /* ── CONNECT SECTION ── */
+    .connect-card {
+      background: linear-gradient(135deg, rgba(0,217,245,0.06), rgba(0,245,160,0.04));
+      border: 1px solid rgba(0,217,245,0.2);
+      border-radius: 20px; padding: 36px 40px;
+      position: relative; overflow: hidden;
+    }
+    .connect-card::after {
+      content: '🤝'; position: absolute; bottom: 16px; right: 24px;
+      font-size: 80px; opacity: 0.06; pointer-events: none;
+    }
+    .vibe-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .vibe-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 1rem; color: #cbd5e1; line-height: 1.6;
+    }
+    .vibe-list li .vi { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+    .vibe-list li strong { color: var(--neon2); }
 
     /* ── QUOTE / PERSONALITY ── */
     .personality-card {
@@ -375,6 +398,16 @@
         <div class="label">Trạng thái</div>
         <div class="value">Single &amp; Ready to Merge 🔀</div>
       </div>
+      <div class="info-item">
+        <div class="icon">👶</div>
+        <div class="label">Điểm cộng bí mật</div>
+        <div class="value">Yêu trẻ con — thật 100%</div>
+      </div>
+      <div class="info-item">
+        <div class="icon">🥷</div>
+        <div class="label">Vũ khí bí mật</div>
+        <div class="value">Côn nhị khúc · Không đùa đâu</div>
+      </div>
     </div>
   </section>
 
@@ -389,9 +422,12 @@
 &nbsp;&nbsp;<span class="prop">alias</span>: <span class="str">"Ông Chú Lập Trình"</span>,<br>
 &nbsp;&nbsp;<span class="prop">hometown</span>: [<span class="str">"Hà Tĩnh"</span>, <span class="str">"Đắk Lắk"</span>],<br>
 &nbsp;&nbsp;<span class="prop">education</span>: <span class="str">"Software Engineering 🎓"</span>,<br>
-&nbsp;&nbsp;<span class="prop">hobbies</span>: [<span class="str">"⚽ Đá bóng"</span>, <span class="str">"🎸 Guitar"</span>],<br>
+&nbsp;&nbsp;<span class="prop">hobbies</span>: [<span class="str">"⚽ Đá bóng"</span>, <span class="str">"🎸 Guitar"</span>, <span class="str">"🚶 Đi dạo"</span>, <span class="str">"🥷 Côn nhị khúc"</span>],<br>
+&nbsp;&nbsp;<span class="prop">loveKids</span>: <span class="bool">true</span>, <span class="cm">// không phải bug, là feature</span><br>
+&nbsp;&nbsp;<span class="prop">martialArt</span>: <span class="str">"Côn nhị khúc — Bruce Lee phiên bản Hà Tĩnh"</span>,<br>
 &nbsp;&nbsp;<span class="prop">firstImpression</span>: <span class="str">"Hơi khô khan..."</span>, <span class="cm">// warning: misleading</span><br>
 &nbsp;&nbsp;<span class="prop">actualPersonality</span>: <span class="str">"Cực kỳ vui tính 😂"</span>,<br>
+&nbsp;&nbsp;<span class="prop">idealFriend</span>: { <span class="prop">listens</span>: <span class="bool">true</span>, <span class="prop">sameFrequency</span>: <span class="bool">true</span> },<br>
 &nbsp;&nbsp;<span class="prop">isAvailable</span>: <span class="bool">true</span>,<br>
 };<br>
 <br>
@@ -422,6 +458,20 @@
           Code ban ngày, gảy đàn ban đêm. Vài hợp âm có thể nói lên những gì ngàn dòng code không diễn tả được.
         </p>
       </div>
+      <div class="hobby-card walk">
+        <span class="hobby-icon">🚶</span>
+        <div class="hobby-title">Đi Dạo</div>
+        <p class="hobby-desc">
+          Không cần đích đến, không cần lý do. Đôi khi chỉ cần bước đi — não tự giải quyết bug cuộc đời mà không cần compile.
+        </p>
+      </div>
+      <div class="hobby-card nunchaku">
+        <span class="hobby-icon">🥷</span>
+        <div class="hobby-title">Côn Nhị Khúc</div>
+        <p class="hobby-desc">
+          Tập võ cho tinh thần kỷ luật, không phải để dọa ai. Mặc dù thú thật là trông cũng khá ngầu khi tập xong. 😏
+        </p>
+      </div>
     </div>
   </section>
 
@@ -439,10 +489,30 @@
         Nhưng một khi đã kết nối được rồi? Mình là người <strong>vui tính, hài hước và rất dễ nói chuyện</strong>.
         Có thể nói chuyện từ chuyện code đến chuyện bóng đá, từ meme internet đến những câu hỏi triết học
         lúc 2 giờ sáng — không có chủ đề nào là quá khó.
+        <br/><br/>
+        À, và một điều ít ai ngờ: mình <strong>cực kỳ yêu trẻ con</strong>. Không phải kiểu "ừ trẻ con dễ thương" mà là kiểu thật sự vui khi chơi với tụi nhỏ, kiên nhẫn, không bực bội. Nếu bạn đang test mình — đây là điểm cộng không cần refactor. 👶
       </p>
       <div class="warning-chip">
         ⚠️ cảnh báo: có thể gây nghiện sau khi đã quen
       </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="reveal">
+    <p class="section-label">// connection.find()</p>
+    <h2 class="section-title">Mình đang tìm ai?</h2>
+
+    <div class="connect-card">
+      <p style="font-size:1.05rem;color:#94a3b8;line-height:1.7;">
+        Không cần hoàn hảo, không cần chung sở thích 100%. Chỉ cần <strong style="color:var(--neon2)">cùng tần số</strong> — nghe nhau nói mà không vội phán xét, share meme lúc 11 giờ đêm mà vẫn có người cười.
+      </p>
+      <ul class="vibe-list">
+        <li><span class="vi">👂</span><div><strong>Biết lắng nghe</strong> — không phải nghe cho có, mà nghe thật sự. Mình sẽ làm vậy với bạn, chỉ cần bạn làm vậy với mình.</div></li>
+        <li><span class="vi">🌱</span><div><strong>Có chiều sâu</strong> — người có thể nói chuyện tào lao 2 tiếng mà cảm giác như mới nói được 10 phút.</div></li>
+        <li><span class="vi">😂</span><div><strong>Biết hài hước</strong> — không cần hề như diễn viên, chỉ cần không quá nghiêm túc với bản thân. Mình cũng không vậy đâu.</div></li>
+        <li><span class="vi">🧭</span><div><strong>Có định hướng</strong> — không cần biết đích đến, nhưng ít nhất biết mình đang đi về hướng nào. Giống mình — đang đi dạo nhưng có GPS.</div></li>
+      </ul>
     </div>
   </section>
 
