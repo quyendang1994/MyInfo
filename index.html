@@ -199,6 +199,36 @@
     .vibe-list li .vi { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
     .vibe-list li strong { color: var(--neon2); }
 
+    /* ── IDEAL MATCH ── */
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+    .match-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 32px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .match-card::before {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      transition: opacity 0.3s; border-radius: 20px;
+    }
+    .match-card:nth-child(1)::before { background: radial-gradient(circle at 0% 50%, rgba(251,191,36,0.08), transparent 60%); }
+    .match-card:nth-child(2)::before { background: radial-gradient(circle at 0% 50%, rgba(239,68,68,0.08), transparent 60%); }
+    .match-card:nth-child(3)::before { background: radial-gradient(circle at 0% 50%, rgba(168,85,247,0.08), transparent 60%); }
+    .match-card:hover::before { opacity: 1; }
+    .match-card:nth-child(1):hover { border-color: rgba(251,191,36,0.35); transform: translateX(6px); box-shadow: 0 12px 40px rgba(251,191,36,0.08); }
+    .match-card:nth-child(2):hover { border-color: rgba(239,68,68,0.35);  transform: translateX(6px); box-shadow: 0 12px 40px rgba(239,68,68,0.08); }
+    .match-card:nth-child(3):hover { border-color: rgba(168,85,247,0.35); transform: translateX(6px); box-shadow: 0 12px 40px rgba(168,85,247,0.08); }
+
+    .match-icon { font-size: 2.4rem; flex-shrink: 0; margin-top: 2px; }
+    .match-body { position: relative; z-index: 1; }
+    .match-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #e2e8f0; }
+    .match-desc { font-size: 0.92rem; color: #94a3b8; line-height: 1.7; }
+    .match-desc strong { color: var(--neon); }
+    .match-desc em { color: #fbbf24; font-style: normal; font-weight: 600; }
+
     /* ── QUOTE / PERSONALITY ── */
     .personality-card {
       background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(0,245,160,0.05));
@@ -428,6 +458,11 @@
 &nbsp;&nbsp;<span class="prop">firstImpression</span>: <span class="str">"Hơi khô khan..."</span>, <span class="cm">// warning: misleading</span><br>
 &nbsp;&nbsp;<span class="prop">actualPersonality</span>: <span class="str">"Cực kỳ vui tính 😂"</span>,<br>
 &nbsp;&nbsp;<span class="prop">idealFriend</span>: { <span class="prop">listens</span>: <span class="bool">true</span>, <span class="prop">sameFrequency</span>: <span class="bool">true</span> },<br>
+&nbsp;&nbsp;<span class="prop">idealPartner</span>: {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">understandsDevLife</span>: <span class="bool">true</span>, <span class="cm">// deadline không chờ crush</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">canCook</span>: <span class="str">"bonus | willLearnTogether"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">personality</span>: <span class="str">"gentle"</span>, <span class="cm">// hotTempered = app crash</span><br>
+&nbsp;&nbsp;},<br>
 &nbsp;&nbsp;<span class="prop">isAvailable</span>: <span class="bool">true</span>,<br>
 };<br>
 <br>
@@ -513,6 +548,54 @@
         <li><span class="vi">😂</span><div><strong>Biết hài hước</strong> — không cần hề như diễn viên, chỉ cần không quá nghiêm túc với bản thân. Mình cũng không vậy đâu.</div></li>
         <li><span class="vi">🧭</span><div><strong>Có định hướng</strong> — không cần biết đích đến, nhưng ít nhất biết mình đang đi về hướng nào. Giống mình — đang đi dạo nhưng có GPS.</div></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- IDEAL MATCH -->
+  <section class="reveal">
+    <p class="section-label">// ideal_match.spec</p>
+    <h2 class="section-title">Mình hợp với kiểu bạn nữ nào? 🤔</h2>
+
+    <div class="match-grid">
+
+      <div class="match-card">
+        <div class="match-icon">💻</div>
+        <div class="match-body">
+          <div class="match-title">Thông cảm cho "dev chế độ bận"</div>
+          <p class="match-desc">
+            Đôi khi mình reply muộn, không phải lạnh lùng — mà đang <strong>đuổi bug đến 2 giờ sáng</strong>.
+            Deadline không chờ ai, kể cả crush. Nhưng đổi lại, khi mình có thời gian thì mình
+            <strong>full attention, không ai distract được</strong>. Chỉ cần bạn hiểu rằng: áp lực không
+            làm mình ít quan tâm hơn, nó chỉ làm mình cần một nơi để <em>decompress</em> sau đó thôi. 🖥️
+          </p>
+        </div>
+      </div>
+
+      <div class="match-card">
+        <div class="match-icon">🍳</div>
+        <div class="match-body">
+          <div class="match-title">Biết nấu ăn — hoặc chưa biết cũng không sao</div>
+          <p class="match-desc">
+            Biết nấu ăn thì <em>điểm cộng không giới hạn</em> — không có gì romantic hơn bữa cơm nhà lúc 7 giờ tối.
+            Còn nếu chưa biết? Mình sẵn sàng <strong>pair-cooking</strong> — y hệt pair-programming, nhưng thơm hơn
+            và ít bug hơn (có thể). Học cùng nhau còn vui hơn học một mình, thêm một lý do để ở bên nhau mà. 😄
+          </p>
+        </div>
+      </div>
+
+      <div class="match-card">
+        <div class="match-icon">🌸</div>
+        <div class="match-body">
+          <div class="match-title">Nhẹ nhàng, hiền hậu — mình không có try-catch cho drama</div>
+          <p class="match-desc">
+            Thành thật mà nói: mình <strong>sợ người nóng tính</strong>. Không phải vì mình yếu, mà vì mình
+            tin rằng không vấn đề nào cần giải quyết bằng cách tăng volume lên. Mình cần môi trường
+            <em>stable</em> — người nhẹ nhàng, nói chuyện bình tĩnh, bất đồng thì giải quyết
+            <strong>không throw exception</strong>. Đổi lại mình cũng sẽ nhẹ nhàng với bạn — luôn luôn. 🌿
+          </p>
+        </div>
+      </div>
+
     </div>
   </section>
 
